@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this code or lexicons, please cite the paper and this repository."
+title: "Menstrual Product Narratives and Gender Identity: A Computational Analysis of Online Discourse (code and lexicons)"
+type: software
+authors:
+  - name: "BP"
+  - given-names: "Saumya"
+    family-names: "Chauhan"
+  - name: "RS"
+  - given-names: "Karan"
+    family-names: "Babbar"
+repository-code: "https://github.com/saumya-a-chauhan/Menstrual-Product-Narratives-and-Gender-Identity-A-Computational-Analysis-of-Online-Discourse"
+license: MIT
+version: "2.0"

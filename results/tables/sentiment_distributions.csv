@@ -1,0 +1,7 @@
+group,n,mean,sd,median,q1,q3,iqr,pct_exact_zero,pct_neutral_band,pct_positive,pct_negative
+"Dysphoria (keyword, excl. sustainability)",2153,0.228,0.6677,0.4019,-0.3612,0.8563,1.2175,3.4371,5.7594,60.9847,33.2559
+"Sustainability (keyword, excl. dysphoria)",2432,0.4291,0.5574,0.636,0.0,0.8898,0.8898,5.6332,6.7434,74.4243,18.8322
+v1 'dysphoria/identity stigma' definition,11495,0.2748,0.6009,0.4308,-0.1734,0.825,0.9984,7.4293,8.9865,63.2362,27.7773
+v1 sustainability definition,2486,0.4204,0.5663,0.6349,0.0,0.892,0.892,5.4304,6.5567,73.6927,19.7506
+Product World,60924,0.2537,0.5325,0.3612,0.0,0.7195,0.7195,14.3671,15.713,60.2062,24.0808
+Identity World,37749,0.2131,0.5522,0.2792,-0.1513,0.705,0.8563,13.8865,15.5236,56.9075,27.5689

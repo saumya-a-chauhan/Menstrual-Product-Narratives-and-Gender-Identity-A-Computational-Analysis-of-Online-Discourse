@@ -1,0 +1,19 @@
+denominator,measure,world,n,k,pct,lo,hi,logit_OR,logit_OR_lo,logit_OR_hi,logit_p
+product-related comments,narrative_sustainability,Product World,22964.0,1740.0,7.577077164257099,7.241860638142204,7.926484480916214,,,,
+product-related comments,narrative_sustainability,Identity World,4006.0,270.0,6.739890164752871,6.004232888637172,7.558434475099999,,,,
+product-related comments,narrative_sustainability,"Identity - Product (pp, thread-bootstrap CI)",,,,-2.3618881497032858,0.6663680674155694,0.8815255113342474,0.6943787857678791,1.119111417371088,0.3003451894501781
+product-related comments,narrative_environmental_framing,Product World,22964.0,953.0,4.14997387214771,3.8995955548345353,4.41568937213796,,,,
+product-related comments,narrative_environmental_framing,Identity World,4006.0,169.0,4.2186719920119815,3.638811555210559,4.886250155749608,,,,
+product-related comments,narrative_environmental_framing,"Identity - Product (pp, thread-bootstrap CI)",,,,-0.8435177906680364,1.065564864722731,1.017282980292743,0.7997921589164199,1.2939169888778959,0.8889582300552199
+menstrual-cup/disc/underwear comments,narrative_sustainability,Product World,14155.0,1498.0,10.582832921229247,10.08672053402685,11.10033398306156,,,,
+menstrual-cup/disc/underwear comments,narrative_sustainability,Identity World,1358.0,211.0,15.537555228276878,13.70829913431211,17.561233460995243,,,,
+menstrual-cup/disc/underwear comments,narrative_sustainability,"Identity - Product (pp, thread-bootstrap CI)",,,,2.0727044953224314,7.575273720504459,1.55431129911077,1.245193794147884,1.9401667643201328,9.68820690225825e-05
+menstrual-cup/disc/underwear comments,narrative_environmental_framing,Product World,14155.0,642.0,4.535499823383963,4.204870634838173,4.890799110608993,,,,
+menstrual-cup/disc/underwear comments,narrative_environmental_framing,Identity World,1358.0,99.0,7.290132547864507,6.024610372521947,8.796605237046993,,,,
+menstrual-cup/disc/underwear comments,narrative_environmental_framing,"Identity - Product (pp, thread-bootstrap CI)",,,,1.1273771921521398,4.475222666380986,1.6551075248863678,1.276317355670854,2.146316436710691,0.00014472272575674047
+all comments,narrative_sustainability,Product World,60924.0,2058.0,3.377979121528462,3.237436451910156,3.524400764433174,,,,
+all comments,narrative_sustainability,Identity World,37749.0,444.0,1.1761900977509339,1.0722912513897709,1.2900248668622811,,,,
+all comments,narrative_sustainability,"Identity - Product (pp, thread-bootstrap CI)",,,,-2.572313548724749,-1.832717424322211,0.34043568832212107,0.26869000076926086,0.43133893167421267,4.515757995470574e-19
+all comments,narrative_environmental_framing,Product World,60924.0,1334.0,2.189613288687545,2.076385861746053,2.308869540227209,,,,
+all comments,narrative_environmental_framing,Identity World,37749.0,366.0,0.9695621076054995,0.8755823763178967,1.0735198116134188,,,,
+all comments,narrative_environmental_framing,"Identity - Product (pp, thread-bootstrap CI)",,,,-1.4809370336203835,-0.9362747590835764,0.43734532701535667,0.3588427866613841,0.5330215408305221,2.541469516706382e-16

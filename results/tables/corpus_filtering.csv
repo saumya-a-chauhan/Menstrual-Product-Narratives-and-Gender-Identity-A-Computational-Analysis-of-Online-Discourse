@@ -1,0 +1,6 @@
+step,n_comments
+raw rows (both pulls),100875
+non-empty comment text,100875
+unique comment_id,99013
+after bot/moderator/deleted filter,98692
+after copy-paste template filter,98673

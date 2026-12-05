@@ -1,0 +1,100 @@
+{
+  "_about": "All regular expressions used in the paper. Matching is case-insensitive on raw comment text. Provenance codes: L = prior literature (see lexicons/README.md), E = data-driven embedding nearest-neighbour expansion (lexicons/candidates_embedding_nn.csv) retained after manual screening, O = original v1 lexicon.",
+  "version": "2.0",
+  "inclusive_reference": {
+    "_about": "Gender-neutral GENERIC references to people who menstruate. A match is by construction a third-person/generic reference.",
+    "menstruator": {
+      "pattern": "\\bmenstruators?\\b",
+      "source": "O,L"
+    },
+    "menstruating_people": {
+      "pattern": "\\bmenstruating (people|ppl|persons?|individuals?|folks|bodies|humans)\\b",
+      "source": "L,E"
+    },
+    "people_who_menstruate": {
+      "pattern": "(?<!as )\\b(people|ppl|persons?|individuals?|folks?|anyone|everyone|everybody|those|someone|somebody|humans)( \\w+)? (who|that) (menstruate|menstruates|bleed|bleeds|(have|has|get|gets|experience|experiences) (a |their |)(periods?|menstruation|menstrual cycles?|uterus(es)?|uteri))\\b",
+      "source": "O,L,E"
+    },
+    "people_with_uterus": {
+      "pattern": "(?<!as )\\b(people|ppl|persons?|individuals?|folks?|anyone|everyone|everybody|those|someone|somebody|humans) with (a |their |)(uterus(es)?|uteri|periods?|menstrual cycles?|ovaries|cervix(es)?|a cervix|vaginas?)\\b",
+      "source": "O,L,E"
+    },
+    "uterus_havers": {
+      "pattern": "\\b(uterus|period|cervix|vagina)[- ]?(havers?|owners?|having (people|folks))\\b",
+      "source": "L,E"
+    },
+    "afab_people": {
+      "pattern": "\\b(afab|amab?) (people|persons|individuals|folks|bodies|humans|users|menstruators)\\b|\\bpeople assigned female at birth\\b",
+      "source": "L,E"
+    },
+    "_screening": "First-person uses ('as someone who menstruates') are excluded from GENERIC inclusive reference by the (?<!as ) guard; gendered phrases ('women who menstruate', 'menstruating women') were screened OUT."
+  },
+  "gendered_terms": {
+    "_about": "Tokens whose CONTEXT is classified by src/reference_classifier.py into SELF, SPECIFIC_OTHER, GENERIC, GENDERED_PRODUCT_NAMING, GENERIC_BIOLOGICAL, IDENTITY_QUALIFIED or OTHER. Only GENERIC / GENDERED_PRODUCT_NAMING / GENERIC_BIOLOGICAL in a menstrual context count as exclusive (bio-essentialist) generic reference.",
+    "pattern": "\\b(woman|women|womans|womens|woman's|women's|female|females|girl|girls|lady|ladies|womanhood|feminine)\\b"
+  },
+  "product_naming": {
+    "gendered": {
+      "pattern": "\\b(feminine (hygiene|products?|care|napkins?|items?|pads?)|(women'?s|womens|ladies'?|lady|female|girl'?s) (hygiene|products?|sanitary|items?)|sanitary products? for (women|girls|ladies))\\b",
+      "source": "L"
+    },
+    "neutral": {
+      "pattern": "\\b(period|menstrual) (products?|supplies|items|care)\\b",
+      "source": "L"
+    }
+  },
+  "menstrual_context": {
+    "_about": "Sentence-window context used to decide that a generic gendered reference is about people who menstruate.",
+    "pattern": "\\b(periods?|menstru\\w*|cramps?|cramping|pms|pmdd|bleed\\w*|blood|pads?|tampons?|menstrual cups?|cups?|discs?|cycles?|ovulat\\w*|uterus|uteri|flow|spotting|endometriosis|pcos|period underwear)\\b"
+  },
+  "products": {
+    "disposable": {
+      "pattern": "\\b(pads?|sanitary (napkins?|towels?)|panty ?liners?|liners?|tampons?)\\b",
+      "source": "O (word boundaries added in v2)"
+    },
+    "sustainable": {
+      "pattern": "\\b(menstrual cups?|period cups?|diva ?cups?|cups?|menstrual discs?|discs?|period (underwear|pants|panties)|thinx|reusable pads?|cloth pads?|washable pads?)\\b",
+      "source": "O,L"
+    }
+  },
+  "narratives": {
+    "dysphoria": {
+      "pattern": "\\bdysphori(a|c)\\b",
+      "source": "O (v1 also contained 'ads', 'pink', 'floral', which matched inside 'pads'; removed)"
+    },
+    "sustainability": {
+      "pattern": "\\b(sustainab\\w*|eco[- ]?friendly|environment(al|ally)?|landfills?|waste(?! of\\b)|zero[- ]waste|reusable|reusables|biodegradable|planet)\\b",
+      "source": "O,L"
+    },
+    "environmental_framing": {
+      "pattern": "\\b(sustainab\\w*|eco[- ]?friendly|environment(al|ally)?|landfills?|waste(?! of\\b)|zero[- ]waste|biodegradable|planet|plastics?)\\b",
+      "source": "L (sustainability WITHOUT the product descriptor 'reusable')"
+    },
+    "bathroom": {
+      "pattern": "\\b(bathrooms?|restrooms?|toilets?|stalls?|men'?s rooms?|washrooms?|sinks?)\\b",
+      "source": "L"
+    },
+    "pad_fit_underwear": {
+      "pattern": "\\b(boxers?|boxer briefs?|briefs|trunks|men'?s underwear|y[- ]fronts?|packers?|packing)\\b",
+      "source": "L"
+    }
+  },
+  "v1_original": {
+    "_about": "Lexicon used in the first submission, kept for transparency/comparison.",
+    "inclusive": [
+      "menstruator(s)?",
+      "person who bleed(s)?|people who bleed",
+      "person with a uterus|people with a uterus"
+    ],
+    "exclusive": [
+      "\\bwoman|\\bwomen",
+      "\\bfemale(s)?",
+      "\\blady|\\bladies"
+    ],
+    "identity_stigma": [
+      "dysphoria|dysphoric",
+      "male washroom|men(s)? washroom|male bathroom|men(s)? bathroom",
+      "woman centric|women centric|symbol of womanhood|pink|floral|ads|advertisement(s)?"
+    ]
+  }
+}

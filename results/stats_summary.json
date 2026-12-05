@@ -1,0 +1,551 @@
+{
+  "n_comments": 98673,
+  "n_threads": 6154,
+  "comments_per_thread": {
+    "count": 6154.0,
+    "mean": 16.03,
+    "std": 29.23,
+    "min": 1.0,
+    "25%": 3.0,
+    "50%": 7.0,
+    "75%": 16.0,
+    "max": 377.0
+  },
+  "top1pct_threads_share_of_comments": 0.13676486982254518,
+  "has_author_column": false,
+  "prevalence": {
+    "Identity World": {
+      "n_comments": 37749,
+      "inclusive_comments": 519,
+      "pct_of_all": 1.374870857506159,
+      "pct_of_all_lo": 1.2622522746652054,
+      "pct_of_all_hi": 1.4973849304337086,
+      "generic_reference_comments": 1353,
+      "pct_of_generic": 38.35920177383592,
+      "pct_of_generic_lo": 35.80461531948251,
+      "pct_of_generic_hi": 40.97970255803027,
+      "exclusive_generic_menstrual": 968,
+      "self_reference_comments": 806,
+      "v1_inclusive_comments": 78,
+      "v1_pct_of_all": 0.20662799014543431,
+      "v1_exclusive_comments": 6185,
+      "gendered_product_naming": 109,
+      "neutral_product_naming": 292
+    },
+    "Product World": {
+      "n_comments": 60924,
+      "inclusive_comments": 154,
+      "pct_of_all": 0.2527739478694767,
+      "pct_of_all_lo": 0.21591632935238453,
+      "pct_of_all_hi": 0.2959046237856815,
+      "generic_reference_comments": 1554,
+      "pct_of_generic": 9.90990990990991,
+      "pct_of_generic_lo": 8.521730926486354,
+      "pct_of_generic_hi": 11.495804048172298,
+      "exclusive_generic_menstrual": 1439,
+      "self_reference_comments": 240,
+      "v1_inclusive_comments": 20,
+      "v1_pct_of_all": 0.03282778543759438,
+      "v1_exclusive_comments": 3088,
+      "gendered_product_naming": 106,
+      "neutral_product_naming": 649
+    },
+    "All": {
+      "n_comments": 98673,
+      "inclusive_comments": 673,
+      "pct_of_all": 0.6820508143058385,
+      "pct_of_all_lo": 0.6325822363234983,
+      "pct_of_all_hi": 0.735359257267757,
+      "generic_reference_comments": 2907,
+      "pct_of_generic": 23.151014791881668,
+      "pct_of_generic_lo": 21.653741145779705,
+      "pct_of_generic_hi": 24.719154044467842,
+      "exclusive_generic_menstrual": 2407,
+      "self_reference_comments": 1046,
+      "v1_inclusive_comments": 98,
+      "v1_pct_of_all": 0.09931794918569416,
+      "v1_exclusive_comments": 9273,
+      "gendered_product_naming": 215,
+      "neutral_product_naming": 941
+    }
+  },
+  "language_association": {
+    "n_generic_comments": 2907,
+    "table": [
+      [
+        1400,
+        154
+      ],
+      [
+        834,
+        519
+      ]
+    ],
+    "chi2": 329.03229855203074,
+    "p": 1.5615465975761257e-73,
+    "cramers_v": 0.33643157582524397,
+    "cramers_v_ci": [
+      0.25628594938779076,
+      0.41521963229855674
+    ],
+    "odds_ratio_identity_vs_product": 0.17720915704861354,
+    "or_ci": [
+      0.14522991287827836,
+      0.21623014652773398
+    ],
+    "cluster_robust_logit": {
+      "OR": 5.657292347939846,
+      "OR_lo": 3.7514625228784895,
+      "OR_hi": 8.53132785277071,
+      "p": 1.3617132233474972e-16
+    },
+    "thread_level": {
+      "n_threads": 1164,
+      "table": [
+        [
+          232,
+          184
+        ],
+        [
+          632,
+          116
+        ]
+      ],
+      "chi2": 115.28289729877966,
+      "p": 6.823477066596228e-27,
+      "cramers_v": 0.3147066725946304
+    },
+    "v1_comment_level_replication": {
+      "table": [
+        [
+          20,
+          3088
+        ],
+        [
+          78,
+          6185
+        ]
+      ],
+      "chi2": 7.272179011013114,
+      "p": 0.007003079284039713,
+      "cramers_v": 0.0278573186205536
+    }
+  },
+  "sentiment_tests": [
+    {
+      "group_a": "Dysphoria (keyword, excl. sustainability)",
+      "group_b": "Sustainability (keyword, excl. dysphoria)",
+      "n_a": 2153,
+      "n_b": 2432,
+      "U": 2224280.0,
+      "p": 1.3319680799342761e-18,
+      "rank_biserial_r": -0.15040518737624364,
+      "median_a": 0.4019,
+      "median_b": 0.63605,
+      "r_ci_lo": -0.19583083068054372,
+      "r_ci_hi": -0.10241292613931892,
+      "ols_diff": -0.20112300194648805,
+      "ols_diff_lo": -0.24714980301519093,
+      "ols_diff_hi": -0.15509620087778517,
+      "ols_cluster_p": 1.0860105434846232e-17
+    },
+    {
+      "group_a": "v1 'dysphoria/identity stigma' definition",
+      "group_b": "v1 sustainability definition",
+      "n_a": 11495,
+      "n_b": 2486,
+      "U": 12172283.5,
+      "p": 4.203732530141065e-31,
+      "rank_biserial_r": -0.14809345558266795,
+      "median_a": 0.4308,
+      "median_b": 0.6349,
+      "r_ci_lo": NaN,
+      "r_ci_hi": NaN,
+      "ols_diff": NaN,
+      "ols_diff_lo": NaN,
+      "ols_diff_hi": NaN,
+      "ols_cluster_p": NaN
+    },
+    {
+      "group_a": "Identity World",
+      "group_b": "Product World",
+      "n_a": 37749,
+      "n_b": 60924,
+      "U": 1106579368.0,
+      "p": 1.8954363147999174e-23,
+      "rank_biserial_r": -0.03768179124287285,
+      "median_a": 0.2792,
+      "median_b": 0.3612,
+      "r_ci_lo": -0.05728698681162156,
+      "r_ci_hi": -0.019288186658993588,
+      "ols_diff": -0.040552043340098265,
+      "ols_diff_lo": -0.05863061769480925,
+      "ols_diff_hi": -0.022473468985387286,
+      "ols_cluster_p": 1.100638298749215e-05
+    }
+  ],
+  "sentiment_distributions": [
+    {
+      "group": "Dysphoria (keyword, excl. sustainability)",
+      "n": 2153,
+      "mean": 0.22801992568509058,
+      "sd": 0.6676880756908102,
+      "median": 0.4019,
+      "q1": -0.3612,
+      "q3": 0.8563,
+      "iqr": 1.2175,
+      "pct_exact_zero": 3.4370645610775665,
+      "pct_neutral_band": 5.7594054807245705,
+      "pct_positive": 60.98467254993033,
+      "pct_negative": 33.255921969345096
+    },
+    {
+      "group": "Sustainability (keyword, excl. dysphoria)",
+      "n": 2432,
+      "mean": 0.42914292763157896,
+      "sd": 0.5573962061484578,
+      "median": 0.63605,
+      "q1": 0.0,
+      "q3": 0.889825,
+      "iqr": 0.889825,
+      "pct_exact_zero": 5.6332236842105265,
+      "pct_neutral_band": 6.743421052631579,
+      "pct_positive": 74.42434210526315,
+      "pct_negative": 18.832236842105264
+    },
+    {
+      "group": "v1 'dysphoria/identity stigma' definition",
+      "n": 11495,
+      "mean": 0.27476897781644194,
+      "sd": 0.6009173015096613,
+      "median": 0.4308,
+      "q1": -0.17335,
+      "q3": 0.82505,
+      "iqr": 0.9984,
+      "pct_exact_zero": 7.429317094388866,
+      "pct_neutral_band": 8.98651587646803,
+      "pct_positive": 63.2361896476729,
+      "pct_negative": 27.777294475859073
+    },
+    {
+      "group": "v1 sustainability definition",
+      "n": 2486,
+      "mean": 0.4203861222847948,
+      "sd": 0.5663124798638867,
+      "median": 0.6349,
+      "q1": 0.0,
+      "q3": 0.891975,
+      "iqr": 0.891975,
+      "pct_exact_zero": 5.430410297666935,
+      "pct_neutral_band": 6.556717618664522,
+      "pct_positive": 73.69267900241351,
+      "pct_negative": 19.750603378921962
+    },
+    {
+      "group": "Product World",
+      "n": 60924,
+      "mean": 0.2536772175169063,
+      "sd": 0.5325462382625208,
+      "median": 0.3612,
+      "q1": 0.0,
+      "q3": 0.7195,
+      "iqr": 0.7195,
+      "pct_exact_zero": 14.367080296763179,
+      "pct_neutral_band": 15.71301949970455,
+      "pct_positive": 60.20615849254809,
+      "pct_negative": 24.080822007747358
+    },
+    {
+      "group": "Identity World",
+      "n": 37749,
+      "mean": 0.21312517417679938,
+      "sd": 0.5521730969560056,
+      "median": 0.2792,
+      "q1": -0.1513,
+      "q3": 0.705,
+      "iqr": 0.8563,
+      "pct_exact_zero": 13.886460568491882,
+      "pct_neutral_band": 15.523590028874937,
+      "pct_positive": 56.90746774749,
+      "pct_negative": 27.568942223635062
+    }
+  ],
+  "within_corpus_sustainability": [
+    {
+      "denominator": "product-related comments",
+      "measure": "narrative_sustainability",
+      "world": "Product World",
+      "n": 22964.0,
+      "k": 1740.0,
+      "pct": 7.577077164257099,
+      "lo": 7.241860638142204,
+      "hi": 7.926484480916214,
+      "logit_OR": NaN,
+      "logit_OR_lo": NaN,
+      "logit_OR_hi": NaN,
+      "logit_p": NaN
+    },
+    {
+      "denominator": "product-related comments",
+      "measure": "narrative_sustainability",
+      "world": "Identity World",
+      "n": 4006.0,
+      "k": 270.0,
+      "pct": 6.739890164752871,
+      "lo": 6.004232888637172,
+      "hi": 7.558434475099999,
+      "logit_OR": NaN,
+      "logit_OR_lo": NaN,
+      "logit_OR_hi": NaN,
+      "logit_p": NaN
+    },
+    {
+      "denominator": "product-related comments",
+      "measure": "narrative_sustainability",
+      "world": "Identity - Product (pp, thread-bootstrap CI)",
+      "n": NaN,
+      "k": NaN,
+      "pct": NaN,
+      "lo": -2.3618881497032858,
+      "hi": 0.6663680674155694,
+      "logit_OR": 0.8815255113342474,
+      "logit_OR_lo": 0.6943787857678791,
+      "logit_OR_hi": 1.119111417371088,
+      "logit_p": 0.3003451894501781
+    },
+    {
+      "denominator": "product-related comments",
+      "measure": "narrative_environmental_framing",
+      "world": "Product World",
+      "n": 22964.0,
+      "k": 953.0,
+      "pct": 4.14997387214771,
+      "lo": 3.8995955548345353,
+      "hi": 4.41568937213796,
+      "logit_OR": NaN,
+      "logit_OR_lo": NaN,
+      "logit_OR_hi": NaN,
+      "logit_p": NaN
+    },
+    {
+      "denominator": "product-related comments",
+      "measure": "narrative_environmental_framing",
+      "world": "Identity World",
+      "n": 4006.0,
+      "k": 169.0,
+      "pct": 4.2186719920119815,
+      "lo": 3.638811555210559,
+      "hi": 4.886250155749608,
+      "logit_OR": NaN,
+      "logit_OR_lo": NaN,
+      "logit_OR_hi": NaN,
+      "logit_p": NaN
+    },
+    {
+      "denominator": "product-related comments",
+      "measure": "narrative_environmental_framing",
+      "world": "Identity - Product (pp, thread-bootstrap CI)",
+      "n": NaN,
+      "k": NaN,
+      "pct": NaN,
+      "lo": -0.8435177906680364,
+      "hi": 1.065564864722731,
+      "logit_OR": 1.017282980292743,
+      "logit_OR_lo": 0.7997921589164199,
+      "logit_OR_hi": 1.2939169888778959,
+      "logit_p": 0.8889582300552199
+    },
+    {
+      "denominator": "menstrual-cup/disc/underwear comments",
+      "measure": "narrative_sustainability",
+      "world": "Product World",
+      "n": 14155.0,
+      "k": 1498.0,
+      "pct": 10.582832921229247,
+      "lo": 10.08672053402685,
+      "hi": 11.10033398306156,
+      "logit_OR": NaN,
+      "logit_OR_lo": NaN,
+      "logit_OR_hi": NaN,
+      "logit_p": NaN
+    },
+    {
+      "denominator": "menstrual-cup/disc/underwear comments",
+      "measure": "narrative_sustainability",
+      "world": "Identity World",
+      "n": 1358.0,
+      "k": 211.0,
+      "pct": 15.537555228276878,
+      "lo": 13.70829913431211,
+      "hi": 17.561233460995243,
+      "logit_OR": NaN,
+      "logit_OR_lo": NaN,
+      "logit_OR_hi": NaN,
+      "logit_p": NaN
+    },
+    {
+      "denominator": "menstrual-cup/disc/underwear comments",
+      "measure": "narrative_sustainability",
+      "world": "Identity - Product (pp, thread-bootstrap CI)",
+      "n": NaN,
+      "k": NaN,
+      "pct": NaN,
+      "lo": 2.0727044953224314,
+      "hi": 7.575273720504459,
+      "logit_OR": 1.55431129911077,
+      "logit_OR_lo": 1.245193794147884,
+      "logit_OR_hi": 1.9401667643201328,
+      "logit_p": 9.68820690225825e-05
+    },
+    {
+      "denominator": "menstrual-cup/disc/underwear comments",
+      "measure": "narrative_environmental_framing",
+      "world": "Product World",
+      "n": 14155.0,
+      "k": 642.0,
+      "pct": 4.535499823383963,
+      "lo": 4.204870634838173,
+      "hi": 4.890799110608993,
+      "logit_OR": NaN,
+      "logit_OR_lo": NaN,
+      "logit_OR_hi": NaN,
+      "logit_p": NaN
+    },
+    {
+      "denominator": "menstrual-cup/disc/underwear comments",
+      "measure": "narrative_environmental_framing",
+      "world": "Identity World",
+      "n": 1358.0,
+      "k": 99.0,
+      "pct": 7.290132547864507,
+      "lo": 6.024610372521947,
+      "hi": 8.796605237046993,
+      "logit_OR": NaN,
+      "logit_OR_lo": NaN,
+      "logit_OR_hi": NaN,
+      "logit_p": NaN
+    },
+    {
+      "denominator": "menstrual-cup/disc/underwear comments",
+      "measure": "narrative_environmental_framing",
+      "world": "Identity - Product (pp, thread-bootstrap CI)",
+      "n": NaN,
+      "k": NaN,
+      "pct": NaN,
+      "lo": 1.1273771921521398,
+      "hi": 4.475222666380986,
+      "logit_OR": 1.6551075248863678,
+      "logit_OR_lo": 1.276317355670854,
+      "logit_OR_hi": 2.146316436710691,
+      "logit_p": 0.00014472272575674047
+    },
+    {
+      "denominator": "all comments",
+      "measure": "narrative_sustainability",
+      "world": "Product World",
+      "n": 60924.0,
+      "k": 2058.0,
+      "pct": 3.377979121528462,
+      "lo": 3.237436451910156,
+      "hi": 3.524400764433174,
+      "logit_OR": NaN,
+      "logit_OR_lo": NaN,
+      "logit_OR_hi": NaN,
+      "logit_p": NaN
+    },
+    {
+      "denominator": "all comments",
+      "measure": "narrative_sustainability",
+      "world": "Identity World",
+      "n": 37749.0,
+      "k": 444.0,
+      "pct": 1.1761900977509339,
+      "lo": 1.0722912513897709,
+      "hi": 1.2900248668622811,
+      "logit_OR": NaN,
+      "logit_OR_lo": NaN,
+      "logit_OR_hi": NaN,
+      "logit_p": NaN
+    },
+    {
+      "denominator": "all comments",
+      "measure": "narrative_sustainability",
+      "world": "Identity - Product (pp, thread-bootstrap CI)",
+      "n": NaN,
+      "k": NaN,
+      "pct": NaN,
+      "lo": -2.572313548724749,
+      "hi": -1.832717424322211,
+      "logit_OR": 0.34043568832212107,
+      "logit_OR_lo": 0.26869000076926086,
+      "logit_OR_hi": 0.43133893167421267,
+      "logit_p": 4.515757995470574e-19
+    },
+    {
+      "denominator": "all comments",
+      "measure": "narrative_environmental_framing",
+      "world": "Product World",
+      "n": 60924.0,
+      "k": 1334.0,
+      "pct": 2.189613288687545,
+      "lo": 2.076385861746053,
+      "hi": 2.308869540227209,
+      "logit_OR": NaN,
+      "logit_OR_lo": NaN,
+      "logit_OR_hi": NaN,
+      "logit_p": NaN
+    },
+    {
+      "denominator": "all comments",
+      "measure": "narrative_environmental_framing",
+      "world": "Identity World",
+      "n": 37749.0,
+      "k": 366.0,
+      "pct": 0.9695621076054995,
+      "lo": 0.8755823763178967,
+      "hi": 1.0735198116134188,
+      "logit_OR": NaN,
+      "logit_OR_lo": NaN,
+      "logit_OR_hi": NaN,
+      "logit_p": NaN
+    },
+    {
+      "denominator": "all comments",
+      "measure": "narrative_environmental_framing",
+      "world": "Identity - Product (pp, thread-bootstrap CI)",
+      "n": NaN,
+      "k": NaN,
+      "pct": NaN,
+      "lo": -1.4809370336203835,
+      "hi": -0.9362747590835764,
+      "logit_OR": 0.43734532701535667,
+      "logit_OR_lo": 0.3588427866613841,
+      "logit_OR_hi": 0.5330215408305221,
+      "logit_p": 2.541469516706382e-16
+    }
+  ],
+  "pad_fit_prevalence": [
+    {
+      "world": "Product World",
+      "disposable_product_comments": 14366,
+      "with_masculine_underwear": 175,
+      "pct_of_disposable": 1.2181539746623973,
+      "lo": 1.0513669635625211,
+      "hi": 1.4110224781985354,
+      "pct_of_all": 0.2872431225789508,
+      "all_lo": 0.24776679409758032,
+      "all_hi": 0.3329881619434849
+    },
+    {
+      "world": "Identity World",
+      "disposable_product_comments": 3375,
+      "with_masculine_underwear": 728,
+      "pct_of_disposable": 21.57037037037037,
+      "lo": 20.215454442932764,
+      "hi": 22.989930498822872,
+      "pct_of_all": 1.9285279080240536,
+      "all_lo": 1.7946071989582955,
+      "all_hi": 2.0722314348205417
+    }
+  ]
+}

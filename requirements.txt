@@ -1,0 +1,23 @@
+# Python 3.11 (tested on 3.11.9, Windows 11 and Linux). CPU only is sufficient.
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==18.1.0
+scipy==1.13.1
+scikit-learn==1.5.2
+statsmodels==0.14.4
+umap-learn==0.5.7
+hdbscan==0.8.40
+bertopic==0.16.4
+sentence-transformers==3.3.1
+transformers==4.46.3
+torch==2.5.1
+vaderSentiment==3.3.2
+gensim==4.3.3
+spacy==3.7.5
+click==8.1.7
+typer==0.12.5
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl
+matplotlib==3.9.2
+seaborn==0.13.2
+# optional: only for src/s00_hydrate_authors.py
+praw==7.8.1

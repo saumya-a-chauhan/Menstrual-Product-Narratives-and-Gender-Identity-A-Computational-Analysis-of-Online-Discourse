@@ -1,0 +1,16 @@
+corpus,run,kind,seed,n_docs,n_initial_clusters,n_topics_final,outlier_pct,c_npmi,c_v,pads_boxers_found,bathroom_found,bathroom_topic_id,bathroom_n,bathroom_pct,bathroom_jaccard_vs_seed42,bathroom_top10
+menstrualcups,0,seed,0,11486,150,34,48.241337280167166,-0.11818136712492086,0.37800016071906856,False,False,,,,,
+menstrualcups,1,seed,1,11486,144,14,51.04475013059376,-0.09740057009016846,0.38653674911496977,False,False,,,,,
+menstrualcups,2,seed,2,11486,146,63,48.54605606825701,-0.06825342906464485,0.42054421598131647,False,True,2.0,275.0,2.394219049277381,,"toilet, stall, sink, wipes, public, wipe, bathroom, paper, clean, water"
+menstrualcups,3,seed,3,11486,144,76,44.81107435138429,-0.0850455843546106,0.4113070054264311,False,True,1.0,321.0,2.794706599338325,,"toilet, sink, stall, wipes, public, wipe, paper, bathroom, water, clean"
+menstrualcups,4,seed,4,11486,141,65,49.33832491729061,-0.06909746538865458,0.42342802370097565,False,True,2.0,263.0,2.2897440362180044,,"toilet, stall, sink, wipes, wipe, public, bathroom, clean, paper, water"
+menstrualcups,5,seed,5,11486,158,47,50.217656277207034,-0.12048459026050107,0.38459415208737446,False,False,,,,,
+menstrualcups,6,seed,6,11486,153,72,49.747518718439835,-0.06021902403268061,0.4319595699666178,False,True,2.0,248.0,2.1591502698937837,,"soap, stall, wash, wipes, water, wipe, hands, toilet, clean, rinse"
+menstrualcups,7,seed,7,11486,147,74,46.743862092982766,-0.08595283360017056,0.3991000418564093,False,True,1.0,346.0,3.0123628765453594,,"toilet, sink, boil, stall, wipes, water, wash, rinse, clean, wipe"
+menstrualcups,8,seed,8,11486,150,66,47.962737245342154,-0.09204589803233856,0.3825303275227432,False,True,1.0,633.0,5.511056938882118,,"soap, water, toilet, wash, sink, stall, boil, peroxide, clean, rinse"
+menstrualcups,9,seed,42,11486,143,33,48.19780602472575,-0.12188501986481566,0.36908414421876795,False,False,,,,,
+menstrualcups,10,subsample80,42,9188,123,56,46.41924249020462,-0.0695967773299151,0.42916931689880494,False,True,5.0,106.0,1.153678711362647,,"wipe, wipes, toilet, stall, hands, public, clean, sink, paper, water"
+menstrualcups,11,subsample80,42,9188,126,29,44.710491946016546,-0.12034614444990126,0.3910537648305379,False,False,,,,,
+menstrualcups,12,subsample80,42,9188,128,55,46.179799738789725,-0.09032472201602003,0.4168779600549635,False,True,3.0,202.0,2.198519808445799,,"toilet, sink, stall, wipes, public, wipe, paper, bathroom, clean, hands"
+menstrualcups,13,subsample80,42,9188,112,42,44.6996081845886,-0.13536566800905372,0.40423810839800856,False,True,1.0,538.0,5.855463648236831,,"soap, water, wash, clean, boil, sink, pot, stall, toilet, peroxide"
+menstrualcups,14,subsample80,42,9188,129,54,49.8258598171528,-0.06677204451019554,0.43366791374292524,False,True,2.0,239.0,2.6012189812799305,,"toilet, stall, sink, wipes, public, wipe, water, clean, hands, paper"

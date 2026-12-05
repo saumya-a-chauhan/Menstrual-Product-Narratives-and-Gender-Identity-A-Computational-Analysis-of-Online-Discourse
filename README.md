@@ -1,28 +1,92 @@
-# Periods & Product vs. Identity World Analysis
+# Menstrual Product Narratives and Gender Identity: A Computational Analysis of Online Discourse
 
-This repository contains the data, notebooks, and models used for analyzing discussions of menstrual products, inclusivity, and gender identity across Reddit communities.
+This repository contains the code, lexicons, annotation materials and result tables for the manuscript *"Menstrual Product Narratives and Gender Identity: A Computational Analysis of Online Discourse."* Running one command reproduces every number, table and figure in the paper from the raw Reddit pull.
 
-## Repository Structure
+> **Archival.** On acceptance this repository will be archived on Zenodo, and the DOI will be added here and to the manuscript. Until then, cite the commit hash you used.
 
-- `Data Ingestion, Inspection, and Initial EDA.ipynb`: Ingests and cleans Reddit comments and posts from the "Product World" (e.g., r/menstrualcups, r/Periods, r/WomensHealth) and "Identity World" (e.g., r/ftm, r/asktransgender). 
-- `Text Preprocessing & Enhanced Lexicon Engineering.ipynb`: Performs feature engineering based on expert-derived lexicons. Text preprocessing was done using regular expressions and `scikit-learn` to remove punctuation, stopwords, and low/high-frequency terms (without using NLTK or lemmatization/stemming). Lexicons were built to categorize comments into inclusive vs. exclusive language and other thematic narratives.
-- `In-Depth EDA & Answering Core Questions.ipynb`: Contains exploratory data analysis investigating the volume, timeframe, and correlations of the engineered lexicon features.
-- `Advanced Modeling (Sentiment & Topic Modeling).ipynb`: 
-  - **Sentiment Analysis**: Uses VADER to calculate compound sentiment scores for each comment.
-  - **Topic Modeling**: Uses BERTopic with the `all-MiniLM-L6-v2` sentence-transformer model. Topic reduction was performed algorithmically to determine the optimal number of topics (resulting in 90 topics for the r/ftm corpus and 49 topics for the r/menstrualcups corpus). Topic labels were assigned via c-TF-IDF.
-- `Reviewer_Responses.ipynb`: A supplementary notebook addressing specific review comments. It includes code to generate a random sample for manual lexicon validation, calculates Mann-Whitney U and Chi-Square statistical tests for sentiment and lexicon frequency, adds `n=` labels to visualization axes, and outputs absolute comment counts behind the 0.03% inclusive language proportion.
+---
 
-## Environment & Requirements
+## 1. Quick start
 
-The scripts use Python 3. Key dependencies include:
-- `pandas`
-- `numpy`
-- `matplotlib` & `seaborn`
-- `scikit-learn`
-- `scipy` (for statistical testing)
-- `bertopic` & `sentence-transformers`
-- `vaderSentiment`
+```bash
+# Python 3.11
+python -m venv .venv
+.venv\Scripts\activate          # Windows  (Linux/macOS: source .venv/bin/activate)
+pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
 
-## Data Sharing & Validation
+# put the two raw files in data/raw/ (see data/README.md), then
+python run_all.py                                   # full pipeline, about 1–2 h on a laptop CPU
+python run_all.py --skip-topics --skip-benchmark    # fast path, about 10 min
+```
 
-For lexicon validation, we drew a random sample of 200 comments (100 from each "world"). These are available in `lexicon_validation_sample.csv` and can be manually coded to compute precision, recall, and F1 scores against our algorithmic categorizations.
+Every random process takes its seed from `src/config.py`:
+
+- primary seed: `SEED = 42`
+- BERTopic seed-stability seeds: `STABILITY_SEEDS`
+- number of 80% subsample refits: `N_SUBSAMPLE_RUNS`
+- bootstrap replicates: `N_BOOT`
+
+## 2. Pipeline
+
+| Step | Script | What it does | Main outputs |
+|---|---|---|---|
+| 0 (optional) | `src/s00_hydrate_authors.py` | Adds salted-hash author IDs through the Reddit API, which enables the user-level analyses | `data/raw/authors.csv` |
+| 1 | `src/s01_build_corpus.py` | Merges the two pulls, removes duplicate comment IDs, removes bot, moderator, AutoModerator, deleted and template text, and assigns each comment to a world by its **subreddit** | `data/comment_ids.csv`, `results/tables/corpus_*.csv` |
+| 2a | `src/s02a_lexicon_expansion.py` | Expands the inclusive lexicon with embedding nearest neighbours | `lexicons/candidates_embedding_nn.csv` |
+| 2 | `src/s02_features.py` | Applies the lexicons, separates self-reference from generic reference (spaCy rules in `src/reference_classifier.py`), and scores VADER sentiment | `data/processed/features.parquet` |
+| 3 | `src/s03_statistics.py` | Computes prevalence with Wilson CIs, comment- and thread-level association tests, sentiment distributions and tests, and within-corpus comparisons. All CIs are thread-cluster bootstraps and all SEs are cluster-robust | `results/tables/*.csv`, `results/stats_summary.json`, Fig. 4 |
+| 4 | `src/s04_topics.py` | Fits BERTopic with an explicit, seeded configuration. Runs 10 seeds plus 5 refits on 80% subsamples, and reports topic recurrence, coherence (NPMI, c_v) and outlier share | `results/tables/topic_*.csv` |
+| 5 | `src/s05_sentiment_benchmark.py` | Benchmarks VADER against `cardiffnlp/twitter-roberta-base-sentiment-latest` | `results/tables/sentiment_benchmark_*.csv` |
+| 6 | `src/s06_validation.py` | `sample`: draws the enriched, stratified validation sample and blinded coding sheets. `score`: computes Cohen's κ and reweighted P/R/F1 with CIs | `annotation/*`, `results/tables/validation_*.csv` |
+| 7 | `src/s07_figures.py` | Draws the manuscript and supplementary figures | `results/figures/` |
+
+## 3. Model configuration (as used in the paper)
+
+| Component | Setting |
+|---|---|
+| Embeddings | `sentence-transformers/all-MiniLM-L6-v2` |
+| UMAP | `n_neighbors=15, n_components=5, min_dist=0.0, metric="cosine", random_state=<seed>` |
+| HDBSCAN | `min_cluster_size=10, min_samples=10, metric="euclidean", cluster_selection_method="eom"` |
+| CountVectorizer (c-TF-IDF only) | `stop_words="english", min_df=2, max_df=0.95, ngram_range=(1,1)` |
+| BERTopic | `nr_topics="auto", top_n_words=15` |
+| Topic text | raw comment text (no stemming or lemmatisation). Stop words are removed only in the c-TF-IDF representation, not before embedding |
+| VADER | `vaderSentiment==3.3.2`, compound score. Neutral band \|c\| < 0.05 |
+| Transformer benchmark | `cardiffnlp/twitter-roberta-base-sentiment-latest`, max 256 tokens |
+
+The full pinned environment is in `requirements.txt`.
+
+## 4. Repository map
+
+```
+lexicons/       lexicons.json (all patterns), README (how they were derived), embedding-NN candidates
+annotation/     codebook.md, validation and topic-label sample IDs; coded/ holds the coders' label files
+data/           comment_ids.csv (IDs only) + README on collection and rehydration; raw/ and processed/ stay local
+src/            pipeline (see table above)
+results/        tables/, figures/, stats_summary.json
+notebooks/original_analysis/   notebooks from the first submission, kept for provenance (superseded by src/)
+```
+
+## 5. Data and ethics
+
+- **No comment text is redistributed.** This follows Reddit's Developer Terms. `data/comment_ids.csv` lets others rebuild the corpus.
+- **Usernames are never stored.** The optional author hydration step writes salted hashes only.
+- **Examples in the paper are paraphrased**, not quoted.
+
+## 6. Differences from the first submission
+
+All differences are documented in the response to reviewers.
+
+- Worlds are defined by subreddit. In the first submission they were defined by the retrieval-query file, which mixed the two worlds.
+- 1,862 duplicate comments and 340 bot or template comments were removed. The analytic N is 98,673.
+- The "dysphoria" pattern bug was fixed. `ads` had been matching inside "pads".
+- The inclusive lexicon was expanded, and exclusive language was split into self-reference and generic reference.
+- Statistics are now computed at the comment and thread level with clustered uncertainty, instead of on term counts.
+- BERTopic is now seeded, and its stability is reported.
+
+## 7. Citation
+
+See `CITATION.cff`.
+
+## 8. License
+
+Code is released under the MIT License (`LICENSE`). Lexicons, codebook and result tables are released under CC BY 4.0.
