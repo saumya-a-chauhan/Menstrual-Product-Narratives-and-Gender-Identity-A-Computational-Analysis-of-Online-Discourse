@@ -16,6 +16,7 @@ STEPS = [
     ("s05_sentiment_benchmark.py", "--skip-benchmark"),
     ("s06_validation.py", None),
     ("s07_figures.py", None),
+    ("s08_lancet_figures.py", None),
 ]
 
 if __name__ == "__main__":

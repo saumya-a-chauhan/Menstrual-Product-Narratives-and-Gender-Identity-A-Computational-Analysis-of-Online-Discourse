@@ -40,6 +40,7 @@ Every random process takes its seed from `src/config.py`:
 | 5 | `src/s05_sentiment_benchmark.py` | Benchmarks VADER against `cardiffnlp/twitter-roberta-base-sentiment-latest` | `results/tables/sentiment_benchmark_*.csv` |
 | 6 | `src/s06_validation.py` | `sample`: draws the enriched, stratified validation sample and blinded coding sheets. `score`: computes Cohen's κ and reweighted P/R/F1 with CIs | `annotation/*`, `results/tables/validation_*.csv` |
 | 7 | `src/s07_figures.py` | Draws the manuscript and supplementary figures | `results/figures/` |
+| 8 | `src/s08_lancet_figures.py` | Builds the submission figures (Figures 1–4, S1–S2): no in-image titles, panel letters, 95% CIs, colour-blind-checked palette, 160 mm wide | `results/figures/lancet/*.png, *.tiff, *.pdf` |
 
 ## 3. Model configuration (as used in the paper)
 
