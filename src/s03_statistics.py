@@ -8,8 +8,8 @@ Unit of analysis
 ----------------
 Comments are nested in threads (post_id). All CIs are cluster-bootstrap CIs
 (resampling whole threads) and regression SEs are cluster-robust by thread.
-The raw data do not contain author names; if an `author` column is added
-(src/s00_hydrate_authors.py), user-level robustness checks run automatically.
+The raw data contain no author identifiers (none were collected), so all
+inference is clustered by thread.
 """
 import json
 import numpy as np

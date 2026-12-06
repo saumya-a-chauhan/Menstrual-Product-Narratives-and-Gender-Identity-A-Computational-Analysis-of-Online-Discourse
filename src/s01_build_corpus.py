@@ -38,7 +38,7 @@ def main():
     df["retrieval_query"] = df["comment_id"].map(q)
     steps.append(("unique comment_id", len(df)))
 
-    auth_f = C.RAW_DIR / "authors.csv"            # optional, from s00_hydrate_authors.py
+    auth_f = C.RAW_DIR / "authors.csv"            # not collected in this study; branch kept inert
     if auth_f.exists():
         a = pd.read_csv(auth_f)
         df = df.merge(a[["comment_id", "author"]], on="comment_id", how="left")

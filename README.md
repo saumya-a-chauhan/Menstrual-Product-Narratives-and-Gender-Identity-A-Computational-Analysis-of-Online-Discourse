@@ -31,7 +31,6 @@ Every random process takes its seed from `src/config.py`:
 | Step | Script | What it does | Main outputs |
 |---|---|---|---|
 | – (reference) | `src/collection/reddit_scraper.py` | Original Reddit collection logic (keywords, subreddits, PRAW calls), credentials removed. Not run by `run_all.py`: the corpus is rebuilt from IDs | raw CSVs |
-| 0 (optional) | `src/s00_hydrate_authors.py` | Adds salted-hash author IDs through the Reddit API, which enables the user-level analyses | `data/raw/authors.csv` |
 | 1 | `src/s01_build_corpus.py` | Merges the two pulls, removes duplicate comment IDs, removes bot, moderator, AutoModerator, deleted and template text, and assigns each comment to a world by its **subreddit** | `data/comment_ids.csv`, `results/tables/corpus_*.csv` |
 | 2a | `src/s02a_lexicon_expansion.py` | Expands the inclusive lexicon with embedding nearest neighbours | `lexicons/candidates_embedding_nn.csv` |
 | 2 | `src/s02_features.py` | Applies the lexicons, separates self-reference from generic reference (spaCy rules in `src/reference_classifier.py`), and scores VADER sentiment | `data/processed/features.parquet` |
@@ -71,7 +70,7 @@ notebooks/original_analysis/   notebooks from the first submission, kept for pro
 ## 5. Data and ethics
 
 - **No comment text is redistributed.** This follows Reddit's Developer Terms. `data/comment_ids.csv` lets others rebuild the corpus.
-- **Usernames are never stored.** The optional author hydration step writes salted hashes only.
+- **No personal data.** Usernames and author IDs were never collected; inference is clustered by thread.
 - **Examples in the paper are paraphrased**, not quoted.
 
 ## 6. Differences from the first submission

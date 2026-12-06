@@ -7,14 +7,13 @@ Reddit's Developer Terms do not allow redistribution of comment text, so this re
 | `comment_ids.csv` | `comment_id`, `post_id`, `subreddit`, `world`, `retrieval_query`, `created_utc` for every comment in the final analysis corpus | yes |
 | `raw/gender_MASTER_clean.csv` | raw pull 1 (identity-related keyword queries) | no (local only) |
 | `raw/products_MASTER_clean.csv` | raw pull 2 (menstrual-product keyword queries) | no (local only) |
-| `raw/authors.csv` | optional salted-hash author IDs from `src/s00_hydrate_authors.py` | no |
 | `processed/` | intermediate parquet files written by the pipeline | no |
 
 ## How the raw data were collected
 
 Script: `src/collection/reddit_scraper.py`. It is a credential-free copy of the team's scraper notebook; the logic, API calls, keyword lists and output columns are unchanged.
 
-- **Tool:** the official Reddit API, accessed through PRAW (version ___ ; authors to confirm, the pipeline pins 7.8.1).
+- **Tool:** the official Reddit API, accessed through PRAW 7.8.1 (run in Google Colab).
 - **Procedure:** for every subreddit × sort order (`relevance`, `top`, `new`) × keyword, the script ran `subreddit.search('<keyword>', sort=<sort>, time_filter="all", limit=1000)`. Multi-word keywords were searched as quoted phrases.
   - Each submission was kept once (deduplicated on post ID within a pull).
   - For every submission it downloaded the **full comment tree** with `submission.comments.replace_more(limit=None)`.
@@ -28,6 +27,7 @@ Script: `src/collection/reddit_scraper.py`. It is a credential-free copy of the 
   - Five listed subreddits returned no threads: MenstrualHealth, PeriodTalk, SustainableLiving, PeriodPanties, sustainablePeriods. Counts per subreddit are in `results/tables/corpus_by_subreddit.csv`.
 - **Analytic worlds** are defined by **subreddit**, not by keyword pull (see `src/config.py`). Product World: Periods, menstruation, menstrualcups, PeriodUnderwear, WomensHealth. Identity World: the 11 LGBTQ+/trans subreddits.
 - **Pull date:** both raw files were written on 26 October 2025. The newest comment is dated 2025-10-26 and the oldest 2011-01-09.
+- **No personal data:** usernames/author IDs were not collected (no PII). Statistical inference is therefore clustered by thread.
 - **Lexicons:** the scraper contains no analysis lexicon. Its keywords only decided *which threads were retrieved*. Inclusive/exclusive classification uses `lexicons/lexicons.json` on all comments in those threads.
 
 ## Rebuilding the corpus from IDs
