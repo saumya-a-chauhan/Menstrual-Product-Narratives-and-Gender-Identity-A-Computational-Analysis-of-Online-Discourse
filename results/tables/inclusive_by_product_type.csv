@@ -1,0 +1,4 @@
+group,n_generic,inclusive_n,pct_inclusive,OR,OR_lo,OR_hi,p
+disposable only,782.0,67.0,8.567774936061381,,,,
+sustainable only,204.0,22.0,10.784313725490197,,,,
+adjusted OR sustainable vs disposable (world-adjusted),,,,1.9960068158771083,1.1040910379661126,3.6084372321027334,0.02215310096654027
