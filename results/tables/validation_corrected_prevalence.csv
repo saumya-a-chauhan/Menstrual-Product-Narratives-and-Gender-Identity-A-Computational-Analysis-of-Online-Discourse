@@ -1,0 +1,7 @@
+gold,world,est_true_inclusive_comments,est_true_generic_reference_comments,value,lo,hi,metric
+coder A,Product World,155.4133333333333,1585.2466666666664,9.80373191133241,6.379882516547076,14.546589522762087,% inclusive among generic references
+coder A,Identity World,391.5866666666666,786.93,49.76130871445575,38.01262428931194,64.27427813374071,% inclusive among generic references
+coder A,Identity vs Product,,,9.112774388068704,4.699071196764059,19.862295563979533,odds ratio (inclusive vs exclusive-only)
+coder B,Product World,159.89999999999998,1751.73,9.12811905944409,5.952688318595648,13.857219445302448,% inclusive among generic references
+coder B,Identity World,471.53666666666663,1046.1166666666668,45.07495977185463,34.051609158430175,60.297090799641936,% inclusive among generic references
+coder B,Identity vs Product,,,8.169833121274259,4.112288413565471,17.82101383961612,odds ratio (inclusive vs exclusive-only)

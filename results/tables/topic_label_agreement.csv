@@ -1,0 +1,21 @@
+corpus,topic,n,pct_agreement,on_topic_pct_A,on_topic_pct_B,kappa,label_A,label_B
+ftm,0,50,88.0,80.0,68.0,0.6938775510204083,Hormonal suppression of periods,Hormonal birth control stopping periods
+ftm,1,50,100.0,88.0,88.0,1.0,Trans identity and gender discourse,Trans gender identity discourse
+ftm,2,50,96.0,96.0,100.0,0.0,"Pads with boxers, period underwear",Boxers and period underwear
+ftm,3,50,98.0,94.0,96.0,0.7899159663865546,Gratitude and emotional support,Thanks and supportive replies
+ftm,4,50,86.0,78.0,92.0,0.4712990936555891,Restroom use and period disposal,Menstrual products in men's restrooms
+ftm,5,50,94.0,94.0,92.0,0.5398773006134969,Pads vs tampons preference,Tampons versus pads
+ftm,6,50,96.0,100.0,96.0,0.0,Menstrual cup experiences,Menstrual cups
+ftm,7,50,100.0,100.0,100.0,,Masculine bags and backpacks,Bags and backpacks
+ftm,8,50,98.0,96.0,94.0,0.7899159663865546,Masculine body features and T,Pre-T masculine features
+ftm,9,50,96.0,66.0,70.0,0.908256880733945,When periods stop on T,Period stopping timeline on T
+menstrualcups,0,50,88.0,70.0,82.0,0.6774193548387097,Menstrual cup use experiences/advice,Cup and disc use
+menstrualcups,1,50,94.0,86.0,88.0,0.734982332155477,Thanks and supportive replies,Thanks and gratitude replies
+menstrualcups,2,50,100.0,88.0,88.0,1.0,Referral code and DM requests,Referral code DM requests
+menstrualcups,3,50,92.0,86.0,94.0,0.5633187772925764,Sympathy and relief after mishaps,Sympathy and relief replies
+menstrualcups,4,50,98.0,92.0,90.0,0.8780487804878049,Short affirmative reactions,Short yes/lol reactions
+menstrualcups,5,50,82.0,60.0,78.0,0.5945945945945945,Owning multiple/backup cups,How many cups owned
+menstrualcups,6,50,100.0,100.0,100.0,,Thinx referral link spam,Thinx referral link spam
+menstrualcups,7,50,98.0,90.0,92.0,0.8780487804878049,"Same here, relatable agreement",Me too/same replies
+menstrualcups,8,34,82.35294117647058,64.70588235294117,82.35294117647058,0.5641025641025641,Long nails and cup handling,Long nails and cups
+menstrualcups,9,34,76.47058823529412,38.23529411764706,55.88235294117647,0.5420875420875421,Recommending period educators/creators,Period Nirvana and sister mentions

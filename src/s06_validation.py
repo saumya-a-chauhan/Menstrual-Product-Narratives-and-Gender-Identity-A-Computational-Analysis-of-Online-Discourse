@@ -98,55 +98,133 @@ def prf(y, p, w):
     return prec, rec, f1
 
 
+def strat_boot(d, n_boot, seed):
+    """Yield index arrays resampling items within strata."""
+    rng = np.random.default_rng(seed)
+    groups = [np.where(d.stratum.values == s)[0] for s in d.stratum.unique()]
+    for _ in range(n_boot):
+        yield np.concatenate([rng.choice(g, len(g)) for g in groups])
+
+
+def metrics_table(ids, gold, gold_name, feats):
+    rows = []
+    for lab, preds in LABELS.items():
+        g = gold[["comment_id", lab]].rename(columns={lab: "y"})
+        d = ids.merge(g, on="comment_id").merge(feats[["comment_id"] + preds], on="comment_id").reset_index(drop=True)
+        for pcol in preds:
+            est = prf(d.y.values, d[pcol].values, d.weight.values)
+            unw = prf(d.y.values, d[pcol].values, np.ones(len(d)))
+            boots = np.array([prf(d.y.values[bi], d[pcol].values[bi], d.weight.values[bi])
+                              for bi in strat_boot(d, C.N_BOOT, C.SEED)], float)
+            lo, hi = np.nanquantile(boots, 0.025, axis=0), np.nanquantile(boots, 0.975, axis=0)
+            rows.append(dict(gold=gold_name, label=lab, lexicon=pcol, n_items=len(d),
+                             n_true_pos_items=int(d.y.sum()),
+                             precision=est[0], precision_lo=lo[0], precision_hi=hi[0],
+                             recall=est[1], recall_lo=lo[1], recall_hi=hi[1],
+                             f1=est[2], f1_lo=lo[2], f1_hi=hi[2],
+                             unweighted_precision=unw[0], unweighted_recall=unw[1], unweighted_f1=unw[2]))
+    return rows
+
+
+def corrected_prevalence(ids, gold, gold_name):
+    """Design-weighted (Horvitz-Thompson) estimate of the TRUE inclusive share of generic
+    references, by world, from human labels only (no lexicon output), with stratified-bootstrap CIs."""
+    d = ids.merge(gold, on="comment_id").reset_index(drop=True)
+    d["generic"] = ((d.inclusive_generic + d.exclusive_generic) > 0).astype(int)
+
+    def est(x):
+        out = {}
+        for w in ("Product World", "Identity World"):
+            m = (x.world == w).values
+            wt = x.weight.values[m]
+            inc = np.sum(wt * x.inclusive_generic.values[m])
+            exc_only = np.sum(wt * ((x.exclusive_generic.values[m] == 1) & (x.inclusive_generic.values[m] == 0)))
+            gen = np.sum(wt * x.generic.values[m])
+            out[w] = dict(inclusive=inc, generic=gen, share=inc / gen if gen else np.nan,
+                          odds=inc / exc_only if exc_only else np.nan)
+        return out
+
+    e = est(d)
+    boots = [est(d.iloc[bi]) for bi in strat_boot(d, C.N_BOOT, C.SEED)]
+    rows = []
+    for w in ("Product World", "Identity World"):
+        sh = np.array([b[w]["share"] for b in boots])
+        rows.append(dict(gold=gold_name, world=w, est_true_inclusive_comments=e[w]["inclusive"],
+                         est_true_generic_reference_comments=e[w]["generic"],
+                         value=100 * e[w]["share"], lo=100 * np.nanquantile(sh, .025),
+                         hi=100 * np.nanquantile(sh, .975), metric="% inclusive among generic references"))
+    orr = np.array([b["Identity World"]["odds"] / b["Product World"]["odds"] for b in boots])
+    rows.append(dict(gold=gold_name, world="Identity vs Product",
+                     value=e["Identity World"]["odds"] / e["Product World"]["odds"],
+                     lo=np.nanquantile(orr, .025), hi=np.nanquantile(orr, .975),
+                     metric="odds ratio (inclusive vs exclusive-only)"))
+    return rows
+
+
 def score():
     ids = pd.read_csv(C.ANN_DIR / "validation_sample_ids.csv")
     A = pd.read_csv(CODED / "validation_coderA.csv")
     B = pd.read_csv(CODED / "validation_coderB.csv")
     gold_f = CODED / "validation_adjudicated.csv"
-    gold = pd.read_csv(gold_f) if gold_f.exists() else None
     feats = pd.read_parquet(C.PROC_DIR / "features.parquet")
-    rows, kap = [], []
-    for lab, preds in LABELS.items():
+
+    kap = []
+    for lab in LABELS:
         m = A[["comment_id", lab]].merge(B[["comment_id", lab]], on="comment_id", suffixes=("_A", "_B"))
         kap.append(dict(label=lab, n=len(m), pct_agreement=100 * np.mean(m[f"{lab}_A"] == m[f"{lab}_B"]),
+                        n_disagreements=int((m[f"{lab}_A"] != m[f"{lab}_B"]).sum()),
+                        positives_A=int(m[f"{lab}_A"].sum()), positives_B=int(m[f"{lab}_B"].sum()),
                         cohen_kappa=cohen_kappa_score(m[f"{lab}_A"], m[f"{lab}_B"])))
-        g = (gold if gold is not None else A)[["comment_id", lab]].rename(columns={lab: "y"})
-        d = ids.merge(g, on="comment_id").merge(feats[["comment_id"] + preds], on="comment_id")
-        rng = np.random.default_rng(C.SEED)
-        for pcol in preds:
-            est = prf(d.y.values, d[pcol].values, d.weight.values)
-            unw = prf(d.y.values, d[pcol].values, np.ones(len(d)))
-            boots = []
-            for _ in range(C.N_BOOT):
-                bi = np.concatenate([rng.choice(np.where(d.stratum == s)[0], (d.stratum == s).sum())
-                                     for s in d.stratum.unique()])
-                boots.append(prf(d.y.values[bi], d[pcol].values[bi], d.weight.values[bi]))
-            boots = np.array(boots, float)
-            lo, hi = np.nanquantile(boots, 0.025, axis=0), np.nanquantile(boots, 0.975, axis=0)
-            rows.append(dict(label=lab, lexicon=pcol, n_items=len(d), n_true_pos_items=int(d.y.sum()),
-                             precision=est[0], precision_lo=lo[0], precision_hi=hi[0],
-                             recall=est[1], recall_lo=lo[1], recall_hi=hi[1],
-                             f1=est[2], f1_lo=lo[2], f1_hi=hi[2],
-                             unweighted_precision=unw[0], unweighted_recall=unw[1], unweighted_f1=unw[2],
-                             gold="adjudicated" if gold is not None else "coder A (no adjudication file)"))
     pd.DataFrame(kap).to_csv(C.TAB_DIR / "validation_interrater.csv", index=False)
-    pd.DataFrame(rows).to_csv(C.TAB_DIR / "validation_metrics.csv", index=False)
-    print(pd.DataFrame(kap).to_string(index=False))
-    print(pd.DataFrame(rows).round(3).to_string(index=False))
+    print(pd.DataFrame(kap).round(3).to_string(index=False))
+
+    golds = [("coder A", A), ("coder B", B)]
+    if gold_f.exists():
+        golds.insert(0, ("adjudicated", pd.read_csv(gold_f)))
+    else:
+        # adjudication sheet: every item where the coders disagree on any label
+        txt = pd.read_parquet(C.PROC_DIR / "corpus.parquet", columns=["comment_id", "text"])
+        m = A.merge(B, on="comment_id", suffixes=("_A", "_B"))
+        dis = np.zeros(len(m), bool)
+        for lab in LABELS:
+            dis |= (m[f"{lab}_A"] != m[f"{lab}_B"]).values
+        adj = m.copy()
+        for lab in LABELS:   # agreed labels pre-filled; disagreements left blank to resolve
+            adj[lab] = np.where(adj[f"{lab}_A"] == adj[f"{lab}_B"], adj[f"{lab}_A"], np.nan)
+        adj["notes"] = ""
+        adj[["comment_id"] + list(LABELS) + ["notes"]].to_csv(
+            CODED / "validation_adjudicated_TEMPLATE.csv", index=False)
+        cols = ["comment_id", "text"] + [f"{l}_{c}" for l in LABELS for c in "AB"] + list(LABELS) + ["notes"]
+        adj[dis].merge(txt, on="comment_id")[cols].to_csv(C.PROC_DIR / "adjudication_sheet.csv", index=False)
+        print(f"\n{dis.sum()} items need adjudication -> data/processed/adjudication_sheet.csv")
+
+    rows, prev = [], []
+    for name, g in golds:
+        rows += metrics_table(ids, g, name, feats)
+        prev += corrected_prevalence(ids, g, name)
+    met = pd.DataFrame(rows)
+    met.to_csv(C.TAB_DIR / "validation_metrics.csv", index=False)
+    pd.DataFrame(prev).to_csv(C.TAB_DIR / "validation_corrected_prevalence.csv", index=False)
+    print(met.round(3).to_string(index=False))
+    print(pd.DataFrame(prev).round(3).to_string(index=False))
 
     tl_f = CODED / "topic_label_coded.csv"
     if tl_f.exists():
         tl = pd.read_csv(tl_f)
         out = []
         for (c, t), d in tl.groupby(["corpus", "topic"]):
+            varied = d.on_topic_A.nunique() > 1 or d.on_topic_B.nunique() > 1
             out.append(dict(corpus=c, topic=t, n=len(d),
+                            pct_agreement=100 * np.mean(d.on_topic_A == d.on_topic_B),
                             on_topic_pct_A=100 * d.on_topic_A.mean(), on_topic_pct_B=100 * d.on_topic_B.mean(),
-                            kappa=cohen_kappa_score(d.on_topic_A, d.on_topic_B)
-                            if d.on_topic_A.nunique() > 1 or d.on_topic_B.nunique() > 1 else np.nan,
+                            kappa=cohen_kappa_score(d.on_topic_A, d.on_topic_B) if varied else np.nan,
                             label_A=d.proposed_label_A.dropna().iloc[0] if d.proposed_label_A.notna().any() else "",
                             label_B=d.proposed_label_B.dropna().iloc[0] if d.proposed_label_B.notna().any() else ""))
-        pd.DataFrame(out).to_csv(C.TAB_DIR / "topic_label_agreement.csv", index=False)
-        print(pd.DataFrame(out).to_string(index=False))
+        out = pd.DataFrame(out)
+        out.to_csv(C.TAB_DIR / "topic_label_agreement.csv", index=False)
+        print(out.round(2).to_string(index=False))
+        print(f"pooled on-topic agreement {100 * np.mean(tl.on_topic_A == tl.on_topic_B):.1f}%, "
+              f"pooled kappa {cohen_kappa_score(tl.on_topic_A, tl.on_topic_B):.3f}")
 
 
 if __name__ == "__main__":
