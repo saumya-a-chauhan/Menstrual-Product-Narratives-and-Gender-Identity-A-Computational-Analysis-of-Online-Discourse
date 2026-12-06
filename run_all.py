@@ -11,6 +11,7 @@ STEPS = [
     ("s02a_lexicon_expansion.py", None),
     ("s02_features.py", None),
     ("s03_statistics.py", None),
+    ("s03b_retrieval_robustness.py", None),
     ("s04_topics.py", "--skip-topics"),
     ("s05_sentiment_benchmark.py", "--skip-benchmark"),
     ("s06_validation.py", None),
